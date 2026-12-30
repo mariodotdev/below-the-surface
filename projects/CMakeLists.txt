@@ -1,0 +1,7 @@
+bts_add_cpp_executable(periodic_scheduler 20 01-periodic-scheduler/main.cpp Threads::Threads)
+bts_add_cpp_executable(system_monitor 20 02-system-monitor/main.cpp)
+bts_add_cpp_executable(task_executor 20 03-task-executor/main.cpp Threads::Threads)
+bts_add_cpp_executable(epoll_server 20 04-epoll-server/main.cpp)
+foreach(target periodic_scheduler system_monitor task_executor epoll_server)
+    target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/include")
+endforeach()

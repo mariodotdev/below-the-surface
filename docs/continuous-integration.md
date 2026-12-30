@@ -289,3 +289,14 @@ using GitHub Actions.
 - [Development Guide](development.md)
 - [Project Overview](../README.md)
 - [Experimental Studies](../experiments/README.md)
+
+## Extended Groups I–M
+
+The existing eight-job workflow is retained. Five full-matrix presets now
+register 46 tests each, TSan selects eight concurrency tests, and the separate
+quality job checks the five historical manifests (243 expected test executions
+in total). The advanced toolkit test also checks the new smoke manifest,
+statistics and visual data. Static analysis covers 27 active translation units;
+the original formatting scope is preserved. These are configuration expectations,
+not recorded GitHub Actions results for the extended source tree. See the
+[delivery validation report](validation.md).

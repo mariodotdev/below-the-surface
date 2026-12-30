@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 ALLOWED_ROOTS = (
     ROOT / "learning/cpp",
-    ROOT / "experiments/01-timing/src"
+    ROOT / "experiments/01-timing/src",
+    ROOT / "learning/linux",
+    ROOT / "experiments/advanced",
+    ROOT / "projects"
 )
 
 EXCLUDED_ROOT = ROOT / "learning/cpp/11-data-races"

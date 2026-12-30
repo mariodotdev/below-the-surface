@@ -20,6 +20,8 @@ and operating systems.
 | Learning path | Status |
 | --- | --- |
 | [C++ and Systems Programming](learning/cpp/README.md) | 20 reviewed lessons |
+| [Linux Systems Programming](learning/linux/README.md) | 6 hands-on lessons |
+| [Node.js Internals](learning/node/README.md) | 6 hands-on lessons |
 
 Topics include:
 
@@ -30,9 +32,7 @@ Topics include:
 - Linux scheduling and CPU affinity.
 - Performance measurement and reproducibility.
 
-Future learning paths will explore Node.js internals,
-Linux systems programming, networking, and related
-performance topics.
+The Linux and Node.js paths extend these foundations with executable labs.
 
 ## Experimental Studies
 
@@ -43,19 +43,17 @@ and reproducible experimental procedures.
 | Study | Description |
 | --- | --- |
 | [01 — Timing and Scheduling](experiments/01-timing/README.md) | Investigating one-millisecond delays in C++ and Node.js on Linux |
+| [02–07 — Advanced performance studies](experiments/advanced/README.md) | Latency, drift, CPU contention, atomics, event-loop delay and locality |
 
 Explore all [experimental studies](experiments/README.md).
 
 ## Visual Studies
 
-Interactive visual explanations will be developed
-to make complex systems programming concepts and
-experimental observations easier to understand.
+Explore the [offline interactive visual studies](visual-studies/README.md) and open the [interactive page](visual-studies/index.html).
 
 ## Projects
 
-Practical implementations will be introduced
-as the relevant foundations are established.
+Explore the [five practical projects](projects/README.md): periodic scheduler, system monitor, task executor, epoll server and measurement toolkit.
 
 ## Principles
 
@@ -119,3 +117,7 @@ Licensing is currently under review.
 
 Please request permission before commercial
 use or redistribution.
+
+## Extended Release (Groups I–M)
+
+See the [completion and validation report](docs/validation.md) for what was implemented, what was tested locally, and the remaining remote verification. The historical engineering validation above is the A–H baseline, not a claim about the extended commit.

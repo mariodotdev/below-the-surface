@@ -35,6 +35,12 @@ include(cmake/ProjectTargets.cmake)
 add_subdirectory(learning/cpp)
 add_subdirectory(experiments/01-timing)
 
+
+# Groups I, K and M: active sources only.
+add_subdirectory(learning/linux)
+add_subdirectory(experiments/advanced)
+add_subdirectory(projects)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()

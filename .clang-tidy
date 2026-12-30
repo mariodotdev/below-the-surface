@@ -12,7 +12,7 @@ Checks: >-
 
 WarningsAsErrors: ''
 
-HeaderFilterRegex: '(^|/)(learning/cpp|experiments/01-timing/src)/'
+HeaderFilterRegex: '(^|/)(learning/cpp|learning/linux|experiments/01-timing/src|experiments/advanced|projects|include/bts)/'
 
 SystemHeaders: false
 ...

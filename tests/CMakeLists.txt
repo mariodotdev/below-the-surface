@@ -309,3 +309,16 @@ bts_check_integrity(
     integrity.paired_experiment
     "${TIMING_ROOT}/results/paired-20261229T171013Z-plrSlK"
 )
+
+# Groups I–M: functional cases, data shapes and negative controls.
+foreach(case elf fd process memory epoll observe
+             node-execution node-memory node-event-loop node-io node-workers node-diagnostics
+             scheduler monitor executor server toolkit atomic allocation event-timing invalid)
+    add_test(
+        NAME advanced.${case}
+        COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/check_advanced.py"
+                --bin-dir "$<TARGET_FILE_DIR:linux_lab>" --node "${BTS_NODE_EXECUTABLE}"
+                --case "${case}"
+    )
+    set_tests_properties(advanced.${case} PROPERTIES TIMEOUT 90 LABELS advanced)
+endforeach()
