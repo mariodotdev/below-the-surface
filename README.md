@@ -111,12 +111,6 @@ Mario Di Cristofano
 [GitHub](https://github.com/mariodotdev) ·
 [Portfolio](https://mariodotdev.github.io/mariodotdev/)
 
-## License
-
-Licensing is currently under review.
-
-Please request permission before commercial
-use or redistribution.
 
 ## Extended Release (Groups I–M)
 
