@@ -1,0 +1,123 @@
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "refactor/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.preset }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: gcc-debug
+            compiler: g++-15
+
+          - preset: gcc-release
+            compiler: g++-15
+
+          - preset: clang-debug
+            compiler: clang++-21
+
+          - preset: clang-release
+            compiler: clang++-21
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      LC_ALL: C
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Verify development tools
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          set -euo pipefail
+
+          uname -a
+          cat /etc/os-release
+
+          command -v "$CXX"
+          "$CXX" --version
+
+          cmake --version
+          ninja --version
+          /usr/bin/python3 --version
+          node --version
+          sha256sum --version
+
+      - name: Configure
+        env:
+          PRESET: ${{ matrix.preset }}
+          CXX: ${{ matrix.compiler }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p "build/presets/$PRESET"
+
+          cmake --preset "$PRESET" \
+            -DCMAKE_CXX_COMPILER="$(command -v "$CXX")" \
+            -DPython3_EXECUTABLE=/usr/bin/python3 \
+            -DBUILD_TESTING=ON \
+            -DBTS_BUILD_UNSAFE_EXAMPLES=OFF \
+            -DBTS_SANITIZER=none \
+            2>&1 | tee "build/presets/$PRESET/configure.log"
+
+      - name: Build
+        env:
+          PRESET: ${{ matrix.preset }}
+        run: |
+          set -euo pipefail
+
+          cmake --build --preset "$PRESET" --parallel 2 \
+            2>&1 | tee "build/presets/$PRESET/build.log"
+
+      - name: Test
+        env:
+          PRESET: ${{ matrix.preset }}
+        run: |
+          set -euo pipefail
+
+          ctest --preset "$PRESET" \
+            --output-on-failure \
+            --no-tests=error \
+            --output-junit "$PWD/build/presets/$PRESET/ctest.xml" \
+            2>&1 | tee "build/presets/$PRESET/test.log"
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: validation-${{ matrix.preset }}
+          path: |
+            build/presets/${{ matrix.preset }}/configure.log
+            build/presets/${{ matrix.preset }}/build.log
+            build/presets/${{ matrix.preset }}/test.log
+            build/presets/${{ matrix.preset }}/ctest.xml
+          if-no-files-found: warn
+          retention-days: 7
