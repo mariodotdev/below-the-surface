@@ -141,20 +141,51 @@ The remote CI workflow is defined in:
 It executes on GitHub-hosted Ubuntu 26.04 runners
 and reuses the repository's CMake presets.
 
-### Initial Remote Validation
+## Recorded Complete Remote Validation
 
-The initial four-configuration build and test
-matrix was successfully executed on GitHub Actions.
+The complete GitHub Actions workflow was
+successfully validated on December 30, 2026.
 
 Reference commit:
 
-    32f77df
+    0673972
 
 Workflow run:
 
-    52782587594
+    52783130578
 
-All four initial jobs completed successfully.
+| Job | Tests Passed | Result |
+|-----|-------------:|--------|
+| gcc-debug | 25 | Passed |
+| gcc-release | 25 | Passed |
+| clang-debug | 25 | Passed |
+| clang-release | 25 | Passed |
+| asan-ubsan | 25 | Passed |
+| tsan | 6 | Passed |
+| code-quality | 5 | Passed |
+| quality-gate | N/A | Passed |
+| Total | 136 | Passed |
+
+### Additional Verification
+
+- Strict static analysis: 21 translation units.
+- Formatting validation: 21 educational sources.
+- Intentional data race detection: passed.
+- Experimental artifact integrity: passed.
+- Aggregate quality gate: passed.
+- Signed commit verification: passed.
+
+The workflow successfully validated the repository
+on a GitHub-hosted Ubuntu 26.04 runner environment.
+
+These results provide independent remote validation
+of the development infrastructure.
+
+They do not establish exhaustive correctness,
+performance reproducibility, or real-time guarantees.
+
+The recorded test count represents executions across
+multiple configurations, not distinct test cases.
 
 ### Complete Validation Matrix
 
@@ -215,6 +246,29 @@ to the repository.
 The extended workflow requires independent
 remote validation before its results can be
 recorded as successful.
+
+## Repository Protection
+
+The main branch is protected by repository rules.
+
+The protection policy requires:
+
+- Pull requests before integration.
+- Signed and verified commits.
+- Successful aggregate CI validation.
+- Up-to-date topic branches.
+- Resolution of pull request conversations.
+- Protection against branch deletion and force pushes.
+
+The required status check is the aggregate
+quality-gate job produced by GitHub Actions.
+
+The repository uses merge commits to preserve
+the development history.
+
+Mandatory external approvals are not currently
+required because the repository is maintained
+by a single developer.
 
 
 ## Limitations
