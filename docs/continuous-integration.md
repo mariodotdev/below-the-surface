@@ -131,6 +131,92 @@ JUnit report.
 This validation was performed locally.
 Independent remote validation remains pending.
 
+
+## GitHub Actions
+
+The remote CI workflow is defined in:
+
+[.github/workflows/ci.yml](../.github/workflows/ci.yml)
+
+It executes on GitHub-hosted Ubuntu 26.04 runners
+and reuses the repository's CMake presets.
+
+### Initial Remote Validation
+
+The initial four-configuration build and test
+matrix was successfully executed on GitHub Actions.
+
+Reference commit:
+
+    32f77df
+
+Workflow run:
+
+    52782587594
+
+All four initial jobs completed successfully.
+
+### Complete Validation Matrix
+
+The extended workflow includes:
+
+| Job | Responsibility |
+|-----|----------------|
+| gcc-debug | GCC Debug validation |
+| gcc-release | GCC Release validation |
+| clang-debug | Clang Debug validation |
+| clang-release | Clang Release validation |
+| asan-ubsan | Memory and undefined behavior diagnostics |
+| tsan | Concurrency diagnostics |
+| code-quality | Static analysis, formatting, and artifact integrity |
+| quality-gate | Aggregate validation result |
+
+### Sanitizer Validation
+
+The instrumented builds preserve separate
+AddressSanitizer, UndefinedBehaviorSanitizer,
+and ThreadSanitizer configurations.
+
+The ThreadSanitizer job also executes the
+intentional data race positive control.
+
+Both the expected diagnostic and exit status
+must be observed for the control to succeed.
+
+### Code Quality
+
+The code quality job verifies:
+
+- Strict clang-tidy analysis.
+- Repository-defined clang-format compliance.
+- Historical experimental artifact integrity.
+
+Historical source snapshots remain excluded
+from automatic source analysis and formatting.
+
+### Quality Gate
+
+The aggregate quality gate succeeds only when
+the complete build and test matrix and the
+code quality job both succeed.
+
+Failed, skipped, or cancelled prerequisite jobs
+do not satisfy the quality gate.
+
+### CI Artifacts
+
+The workflow preserves configuration logs,
+build logs, test logs, JUnit XML reports,
+and diagnostic reports for seven days.
+
+Generated build artifacts are not committed
+to the repository.
+
+The extended workflow requires independent
+remote validation before its results can be
+recorded as successful.
+
+
 ## Limitations
 
 The initial pipeline validates the current local

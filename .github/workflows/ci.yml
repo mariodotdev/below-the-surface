@@ -40,6 +40,12 @@ jobs:
           - preset: clang-release
             compiler: clang++-21
 
+          - preset: asan-ubsan
+            compiler: g++-15
+
+          - preset: tsan
+            compiler: g++-15
+
     defaults:
       run:
         shell: bash
@@ -85,7 +91,6 @@ jobs:
             -DPython3_EXECUTABLE=/usr/bin/python3 \
             -DBUILD_TESTING=ON \
             -DBTS_BUILD_UNSAFE_EXAMPLES=OFF \
-            -DBTS_SANITIZER=none \
             2>&1 | tee "build/presets/$PRESET/configure.log"
 
       - name: Build
@@ -96,6 +101,28 @@ jobs:
 
           cmake --build --preset "$PRESET" --parallel 2 \
             2>&1 | tee "build/presets/$PRESET/build.log"
+
+      - name: Verify sanitizer instrumentation
+        if: matrix.preset == 'asan-ubsan' || matrix.preset == 'tsan'
+        env:
+          PRESET: ${{ matrix.preset }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$PRESET" == "asan-ubsan" ]]; then
+            program="build/presets/$PRESET/bin/cpp_07_unique_ownership"
+            needed="$(readelf -d "$program")"
+
+            grep -F 'libasan.so' <<< "$needed"
+            grep -F 'libubsan.so' <<< "$needed"
+          else
+            program="build/presets/$PRESET/bin/cpp_12_atomic"
+            needed="$(readelf -d "$program")"
+
+            grep -F 'libtsan.so' <<< "$needed"
+          fi
+
+          echo "Sanitizer runtime dependencies verified."
 
       - name: Test
         env:
@@ -109,6 +136,50 @@ jobs:
             --output-junit "$PWD/build/presets/$PRESET/ctest.xml" \
             2>&1 | tee "build/presets/$PRESET/test.log"
 
+      - name: Build intentional data race
+        if: matrix.preset == 'tsan'
+        env:
+          CXX: ${{ matrix.compiler }}
+        run: |
+          set -euo pipefail
+
+          cmake --preset tsan-unsafe \
+            -DCMAKE_CXX_COMPILER="$(command -v "$CXX")"
+
+          cmake --build --preset tsan-unsafe --parallel 2
+
+      - name: ThreadSanitizer positive control
+        if: matrix.preset == 'tsan'
+        run: |
+          set -euo pipefail
+
+          program="build/presets/tsan-unsafe/bin/cpp_11_data_race"
+          log="build/presets/tsan-unsafe/tsan-report.log"
+
+          test -x "$program"
+
+          if timeout 60s env \
+            TSAN_OPTIONS="halt_on_error=1:exitcode=66" \
+            "$program" > "$log" 2>&1
+          then
+            status=0
+          else
+            status=$?
+          fi
+
+          cat "$log"
+
+          echo "Exit status: $status"
+
+          if [[ "$status" -eq 66 ]] &&
+             grep -qF 'WARNING: ThreadSanitizer: data race' "$log"
+          then
+            echo "Intentional data race correctly detected."
+          else
+            echo "Expected data race diagnostic not confirmed." >&2
+            exit 1
+          fi
+
       - name: Upload validation reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -121,3 +192,131 @@ jobs:
             build/presets/${{ matrix.preset }}/ctest.xml
           if-no-files-found: warn
           retention-days: 7
+
+      - name: Upload ThreadSanitizer report
+        if: always() && matrix.preset == 'tsan'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tsan-positive-control
+          path: build/presets/tsan-unsafe/tsan-report.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  code-quality:
+    name: code-quality
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+
+    env:
+      LC_ALL: C
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Verify analysis tools
+        run: |
+          set -euo pipefail
+
+          clang++-21 --version
+          clang-tidy-21 --version
+          clang-format-21 --version
+          /usr/bin/python3 --version
+
+      - name: Generate compilation database
+        run: |
+          set -euo pipefail
+
+          mkdir -p build/quality
+
+          cmake --preset clang-debug \
+            -DCMAKE_CXX_COMPILER="$(command -v clang++-21)" \
+            -DPython3_EXECUTABLE=/usr/bin/python3 \
+            -DBUILD_TESTING=ON \
+            -DBTS_BUILD_UNSAFE_EXAMPLES=OFF \
+            2>&1 | tee build/quality/configure.log
+
+      - name: Strict static analysis
+        run: |
+          set -euo pipefail
+
+          python3 -B scripts/run-static-analysis.py \
+            --tool clang-tidy-21 \
+            --strict \
+            2>&1 | tee build/quality/static-analysis.log
+
+      - name: Check code formatting
+        run: |
+          set -euo pipefail
+
+          find learning/cpp \
+            -mindepth 2 \
+            -maxdepth 2 \
+            -type f \
+            -name '*.cpp' \
+            -exec clang-format-21 \
+              --style=file \
+              --dry-run \
+              --Werror {} + \
+            2>&1 | tee build/quality/formatting.log
+
+          echo "Formatting validation passed." |
+            tee -a build/quality/formatting.log
+
+      - name: Verify experimental artifact integrity
+        run: |
+          set -euo pipefail
+
+          ctest --preset clang-debug \
+            -L integrity \
+            --output-on-failure \
+            --no-tests=error \
+            --output-junit "$PWD/build/quality/integrity.xml" \
+            2>&1 | tee build/quality/integrity.log
+
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: code-quality-reports
+          path: build/quality/
+          if-no-files-found: warn
+          retention-days: 7
+
+  quality-gate:
+    name: quality-gate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+
+    needs:
+      - build-and-test
+      - code-quality
+
+    if: always()
+
+    permissions: {}
+
+    steps:
+      - name: Verify all required checks
+        env:
+          BUILD_RESULT: ${{ needs.build-and-test.result }}
+          QUALITY_RESULT: ${{ needs.code-quality.result }}
+        run: |
+          set -euo pipefail
+
+          echo "Build and test: $BUILD_RESULT"
+          echo "Code quality: $QUALITY_RESULT"
+
+          if [[ "$BUILD_RESULT" != "success" ||
+                "$QUALITY_RESULT" != "success" ]]; then
+            echo "Quality gate failed." >&2
+            exit 1
+          fi
+
+          echo "All required quality gates passed."
