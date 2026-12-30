@@ -1,0 +1,950 @@
+[
+  {
+    "study": "02",
+    "round": 1,
+    "position": 1,
+    "condition": "relative",
+    "dataset": "data/02-1-relative.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 1089031,
+      "median": 1273498.5,
+      "p95": 7608611,
+      "p99": 54507953,
+      "max": 54507953
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "02",
+    "round": 1,
+    "position": 2,
+    "condition": "absolute",
+    "dataset": "data/02-1-absolute.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 230,
+      "median": 494339.5,
+      "p95": 5112171,
+      "p99": 8075935,
+      "max": 8075935
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "02",
+    "round": 2,
+    "position": 1,
+    "condition": "absolute",
+    "dataset": "data/02-2-absolute.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 190,
+      "median": 612623.0,
+      "p95": 3116174,
+      "p99": 11093826,
+      "max": 11093826
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "02",
+    "round": 2,
+    "position": 2,
+    "condition": "relative",
+    "dataset": "data/02-2-relative.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 1082501,
+      "median": 1364535.5,
+      "p95": 7094236,
+      "p99": 8014402,
+      "max": 8014402
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "02",
+    "round": 3,
+    "position": 1,
+    "condition": "relative",
+    "dataset": "data/02-3-relative.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 1101300,
+      "median": 2046232.5,
+      "p95": 20717297,
+      "p99": 27159426,
+      "max": 27159426
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "02",
+    "round": 3,
+    "position": 2,
+    "condition": "absolute",
+    "dataset": "data/02-3-absolute.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 200,
+      "median": 210.0,
+      "p95": 888368,
+      "p99": 30860536,
+      "max": 30860536
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 1,
+    "position": 1,
+    "condition": "relative",
+    "dataset": "data/03-1-relative.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 184925,
+      "median": 4753630.0,
+      "p95": 7110748,
+      "p99": 7207821,
+      "max": 7207821
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 1,
+    "position": 2,
+    "condition": "absolute",
+    "dataset": "data/03-1-absolute.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 17697,
+      "median": 194069.5,
+      "p95": 3017157,
+      "p99": 4006671,
+      "max": 4006671
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 2,
+    "position": 1,
+    "condition": "absolute",
+    "dataset": "data/03-2-absolute.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 70141,
+      "median": 97688.0,
+      "p95": 845028,
+      "p99": 1287157,
+      "max": 1287157
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 2,
+    "position": 2,
+    "condition": "relative",
+    "dataset": "data/03-2-relative.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 86807,
+      "median": 5052286.0,
+      "p95": 22689676,
+      "p99": 22766057,
+      "max": 22766057
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 3,
+    "position": 1,
+    "condition": "relative",
+    "dataset": "data/03-3-relative.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 2947296,
+      "median": 21983649.5,
+      "p95": 52708884,
+      "p99": 54855263,
+      "max": 54855263
+    },
+    "command": [
+      "periodic_scheduler",
+      "relative",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "03",
+    "round": 3,
+    "position": 2,
+    "condition": "absolute",
+    "dataset": "data/03-3-absolute.csv",
+    "column": "drift_ns",
+    "statistics": {
+      "count": 32,
+      "min": 84167,
+      "median": 874114.0,
+      "p95": 6849160,
+      "p99": 7800396,
+      "max": 7800396
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 1,
+    "position": 1,
+    "condition": "idle",
+    "dataset": "data/04-1-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 240,
+      "median": 663044.0,
+      "p95": 4586769,
+      "p99": 5760197,
+      "max": 5760197
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 1,
+    "position": 2,
+    "condition": "contended",
+    "dataset": "data/04-1-contended.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 190,
+      "median": 3880.5,
+      "p95": 7123681,
+      "p99": 7692206,
+      "max": 7692206
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 2,
+    "position": 1,
+    "condition": "contended",
+    "dataset": "data/04-2-contended.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 211,
+      "median": 310242.5,
+      "p95": 4034086,
+      "p99": 5155686,
+      "max": 5155686
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 2,
+    "position": 2,
+    "condition": "idle",
+    "dataset": "data/04-2-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 240,
+      "median": 863871.0,
+      "p95": 4055849,
+      "p99": 4164744,
+      "max": 4164744
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 3,
+    "position": 1,
+    "condition": "idle",
+    "dataset": "data/04-3-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 250,
+      "median": 960677.0,
+      "p95": 2349119,
+      "p99": 3432621,
+      "max": 3432621
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "04",
+    "round": 3,
+    "position": 2,
+    "condition": "contended",
+    "dataset": "data/04-3-contended.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 150,
+      "median": 10471.5,
+      "p95": 5460795,
+      "p99": 20448832,
+      "max": 20448832
+    },
+    "command": [
+      "periodic_scheduler",
+      "absolute",
+      "32",
+      "1000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 1,
+    "position": 1,
+    "condition": "shared",
+    "dataset": "data/05-1-shared.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 14180951,
+      "median": 14180951,
+      "p95": 14180951,
+      "p99": 14180951,
+      "max": 14180951
+    },
+    "command": [
+      "performance_probe",
+      "shared",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 1,
+    "position": 2,
+    "condition": "separate",
+    "dataset": "data/05-1-separate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 15276202,
+      "median": 15276202,
+      "p95": 15276202,
+      "p99": 15276202,
+      "max": 15276202
+    },
+    "command": [
+      "performance_probe",
+      "separate",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 2,
+    "position": 1,
+    "condition": "separate",
+    "dataset": "data/05-2-separate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 118284017,
+      "median": 118284017,
+      "p95": 118284017,
+      "p99": 118284017,
+      "max": 118284017
+    },
+    "command": [
+      "performance_probe",
+      "separate",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 2,
+    "position": 2,
+    "condition": "shared",
+    "dataset": "data/05-2-shared.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 9378889,
+      "median": 9378889,
+      "p95": 9378889,
+      "p99": 9378889,
+      "max": 9378889
+    },
+    "command": [
+      "performance_probe",
+      "shared",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 3,
+    "position": 1,
+    "condition": "shared",
+    "dataset": "data/05-3-shared.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 25173936,
+      "median": 25173936,
+      "p95": 25173936,
+      "p99": 25173936,
+      "max": 25173936
+    },
+    "command": [
+      "performance_probe",
+      "shared",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "05",
+    "round": 3,
+    "position": 2,
+    "condition": "separate",
+    "dataset": "data/05-3-separate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 28357236,
+      "median": 28357236,
+      "p95": 28357236,
+      "p99": 28357236,
+      "max": 28357236
+    },
+    "command": [
+      "performance_probe",
+      "separate",
+      "32000"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 1,
+    "position": 1,
+    "condition": "idle",
+    "dataset": "data/06-1-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 339942,
+      "median": 3763895.0,
+      "p95": 20906043,
+      "p99": 30259331,
+      "max": 30259331
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "idle",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 1,
+    "position": 2,
+    "condition": "work",
+    "dataset": "data/06-1-work.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 2065351,
+      "median": 5153883.0,
+      "p95": 18489532,
+      "p99": 33997292,
+      "max": 33997292
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "work",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 2,
+    "position": 1,
+    "condition": "work",
+    "dataset": "data/06-2-work.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 2024269,
+      "median": 2999889.0,
+      "p95": 19872424,
+      "p99": 21956754,
+      "max": 21956754
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "work",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 2,
+    "position": 2,
+    "condition": "idle",
+    "dataset": "data/06-2-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 35394,
+      "median": 2189959.0,
+      "p95": 12931409,
+      "p99": 20381788,
+      "max": 20381788
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "idle",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 3,
+    "position": 1,
+    "condition": "idle",
+    "dataset": "data/06-3-idle.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 191458,
+      "median": 1736225.0,
+      "p95": 8955881,
+      "p99": 62937325,
+      "max": 62937325
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "idle",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "06",
+    "round": 3,
+    "position": 2,
+    "condition": "work",
+    "dataset": "data/06-3-work.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 32,
+      "min": 2098190,
+      "median": 6531193.5,
+      "p95": 18167496,
+      "p99": 20435833,
+      "max": 20435833
+    },
+    "command": [
+      "node",
+      "event_loop.mjs",
+      "work",
+      "32"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 1,
+    "position": 1,
+    "condition": "allocate",
+    "dataset": "data/07-1-allocate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 31978,
+      "median": 31978,
+      "p95": 31978,
+      "p99": 31978,
+      "max": 31978
+    },
+    "command": [
+      "performance_probe",
+      "allocate",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 1,
+    "position": 2,
+    "condition": "reuse",
+    "dataset": "data/07-1-reuse.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 30045,
+      "median": 30045,
+      "p95": 30045,
+      "p99": 30045,
+      "max": 30045
+    },
+    "command": [
+      "performance_probe",
+      "reuse",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 1,
+    "position": 3,
+    "condition": "row",
+    "dataset": "data/07-1-row.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 8127022,
+      "median": 8127022,
+      "p95": 8127022,
+      "p99": 8127022,
+      "max": 8127022
+    },
+    "command": [
+      "performance_probe",
+      "row",
+      "16"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 1,
+    "position": 4,
+    "condition": "column",
+    "dataset": "data/07-1-column.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 42653560,
+      "median": 42653560,
+      "p95": 42653560,
+      "p99": 42653560,
+      "max": 42653560
+    },
+    "command": [
+      "performance_probe",
+      "column",
+      "16"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 2,
+    "position": 1,
+    "condition": "column",
+    "dataset": "data/07-2-column.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 61281891,
+      "median": 61281891,
+      "p95": 61281891,
+      "p99": 61281891,
+      "max": 61281891
+    },
+    "command": [
+      "performance_probe",
+      "column",
+      "16"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 2,
+    "position": 2,
+    "condition": "row",
+    "dataset": "data/07-2-row.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 2122888,
+      "median": 2122888,
+      "p95": 2122888,
+      "p99": 2122888,
+      "max": 2122888
+    },
+    "command": [
+      "performance_probe",
+      "row",
+      "16"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 2,
+    "position": 3,
+    "condition": "reuse",
+    "dataset": "data/07-2-reuse.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 29174,
+      "median": 29174,
+      "p95": 29174,
+      "p99": 29174,
+      "max": 29174
+    },
+    "command": [
+      "performance_probe",
+      "reuse",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 2,
+    "position": 4,
+    "condition": "allocate",
+    "dataset": "data/07-2-allocate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 50747,
+      "median": 50747,
+      "p95": 50747,
+      "p99": 50747,
+      "max": 50747
+    },
+    "command": [
+      "performance_probe",
+      "allocate",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 3,
+    "position": 1,
+    "condition": "allocate",
+    "dataset": "data/07-3-allocate.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 50155,
+      "median": 50155,
+      "p95": 50155,
+      "p99": 50155,
+      "max": 50155
+    },
+    "command": [
+      "performance_probe",
+      "allocate",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 3,
+    "position": 2,
+    "condition": "reuse",
+    "dataset": "data/07-3-reuse.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 29214,
+      "median": 29214,
+      "p95": 29214,
+      "p99": 29214,
+      "max": 29214
+    },
+    "command": [
+      "performance_probe",
+      "reuse",
+      "32"
+    ],
+    "stderr": "Checksum: 17268736\n"
+  },
+  {
+    "study": "07",
+    "round": 3,
+    "position": 3,
+    "condition": "row",
+    "dataset": "data/07-3-row.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 9963348,
+      "median": 9963348,
+      "p95": 9963348,
+      "p99": 9963348,
+      "max": 9963348
+    },
+    "command": [
+      "performance_probe",
+      "row",
+      "16"
+    ],
+    "stderr": ""
+  },
+  {
+    "study": "07",
+    "round": 3,
+    "position": 4,
+    "condition": "column",
+    "dataset": "data/07-3-column.csv",
+    "column": "elapsed_ns",
+    "statistics": {
+      "count": 1,
+      "min": 45194338,
+      "median": 45194338,
+      "p95": 45194338,
+      "p99": 45194338,
+      "max": 45194338
+    },
+    "command": [
+      "performance_probe",
+      "column",
+      "16"
+    ],
+    "stderr": ""
+  }
+]

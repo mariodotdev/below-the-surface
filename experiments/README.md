@@ -36,3 +36,7 @@ analysis tools.
 [C++ and Systems Programming](../learning/cpp/README.md)
 
 [Back to Below the Surface](../README.md)
+
+## Advanced studies (02–07)
+
+See the [advanced study guide](advanced/README.md) for paired protocols, raw data, source snapshots, and reproducibility instructions.

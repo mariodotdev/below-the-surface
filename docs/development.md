@@ -128,8 +128,8 @@ cmake --build --preset gcc-debug --parallel 4 &&
 ctest --preset gcc-debug
 ```
 
-The default configuration builds 21 C++ executable
-targets and registers 25 automated tests.
+The extended default configuration declares 27 C++ executable
+targets and 46 automated tests (21 targets and 25 entries in the A–H baseline).
 
 Generated executables are located under:
 
@@ -275,7 +275,8 @@ artifact integrity checks.
 | Analysis | 1 |
 | Data | 2 |
 | Integrity | 5 |
-| Total | 25 |
+| Advanced | 21 |
+| Total | 46 |
 
 The analysis test entry executes 14 Python unit tests.
 
@@ -509,9 +510,10 @@ The original timing implementation and historical
 experimental source snapshots are not automatically
 reformatted.
 
-Note that the formatting and static analysis scopes
-have the same file count but contain different
-source sets.
+The formatting gate retains its original 21-source scope. Static analysis
+now includes all 27 active translation units; the original timing source
+is analyzed but not reformatted. New sources have not been verified with
+clang-format in the delivery environment.
 
 ## Development Environment
 

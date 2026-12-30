@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-30T16:02:41.439516+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.12.16",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "contention_cpu": 0,
+  "node": "v24.24.0",
+  "samples": 32,
+  "rounds": 3,
+  "binaries": {
+    "periodic_scheduler": "8b1bbb286f63d8718ac6ad06287007f32772a3eaabd441f1c004ea6b34472458",
+    "performance_probe": "96e73705b5d58817aa11d442bb0c2d51ad1e7ff8eb7f784f1efcc9959be24f33"
+  },
+  "note": "Build flags depend on supplied binaries; hash identifies the exact executable."
+}

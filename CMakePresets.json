@@ -210,7 +210,7 @@
             },
             "filter": {
                 "include": {
-                    "name": "^cpp\\.(10|12|13|15)\\."
+                    "name": "^(cpp\\.(10|12|13|15)\\.|advanced\\.(executor|atomic)$)"
                 }
             },
             "output": {
