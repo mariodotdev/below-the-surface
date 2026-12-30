@@ -73,6 +73,13 @@ educational C++ modules and experimental programs.
 
 ### Quick Start
 
+If you have not cloned the repository yet:
+
+```bash
+git clone https://github.com/mariodotdev/below-the-surface.git
+cd below-the-surface
+```
+
 Ensure that GCC, CMake, and Ninja are installed
 and available on your PATH.
 
