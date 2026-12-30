@@ -73,7 +73,10 @@ educational C++ modules and experimental programs.
 
 ### Quick Start
 
-From the repository root:
+Ensure that GCC, CMake, and Ninja are installed
+and available on your PATH.
+
+From the repository root, run:
 
 ```bash
 cmake --preset gcc-debug &&
