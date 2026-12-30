@@ -1,0 +1,11 @@
+test_empty_dataset (test_analysis.PercentileTests.test_empty_dataset) ... ok
+test_invalid_percentile (test_analysis.PercentileTests.test_invalid_percentile) ... ok
+test_outlier (test_analysis.PercentileTests.test_outlier) ... ok
+test_p50 (test_analysis.PercentileTests.test_p50) ... ok
+test_p99_small_dataset (test_analysis.PercentileTests.test_p99_small_dataset) ... ok
+test_unsorted_dataset (test_analysis.PercentileTests.test_unsorted_dataset) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

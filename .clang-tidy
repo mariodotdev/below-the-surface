@@ -1,0 +1,18 @@
+
+---
+Checks: >-
+  -*,
+  clang-analyzer-*,
+  bugprone-use-after-move,
+  bugprone-unused-raii,
+  bugprone-dangling-handle,
+  bugprone-sizeof-expression,
+  bugprone-integer-division,
+  bugprone-suspicious-semicolon
+
+WarningsAsErrors: ''
+
+HeaderFilterRegex: '(^|/)(learning/cpp|experiments/01-timing/src)/'
+
+SystemHeaders: false
+...

@@ -1,0 +1,74 @@
+=== Experiment ===
+Started UTC: 2026-12-29T16:03:03Z
+Requested delay: 1000000 ns
+Samples per run: 1024
+Measured runs: 5
+Selected CPU: 1
+
+=== Git ===
+26e489dfa6ed3ee84c747d5dec39451b4f5de046
+?? learning/
+
+=== Operating System ===
+PRETTY_NAME="Ubuntu 26.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04 (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Linux 7.0.0-31-generic x86_64 GNU/Linux
+
+=== Compiler ===
+/usr/bin/g++
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Flags: -std=c++17 -Wall -Wextra -Wpedantic -O2 -g -pthread
+
+=== Python ===
+Python 3.14.6
+
+=== CPU topology ===
+CPU CORE SOCKET NODE
+  0    0      0    0
+  1    1      0    0
+  2    2      0    0
+  3    3      0    0
+  4    0      0    0
+  5    1      0    0
+  6    2      0    0
+  7    3      0    0
+
+=== Cache topology ===
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K     128K    8 Data            1   64        1             64
+L1i       32K     128K    8 Instruction     1   64        1             64
+L2       256K       1M    4 Unified         2 1024        1             64
+L3         8M       8M   16 Unified         3 8192        1             64
+
+=== Scheduling ===
+pid 24923's current affinity list: 0-7
+pid 24923's current scheduling policy: SCHED_OTHER
+pid 24923's current scheduling priority: 0
+pid 24923's current runtime parameter: 2800000
+
+=== Selected CPU affinity ===
+pid 24965's current affinity list: 1
+
+=== Initial system load ===
+2.05 1.66 1.36 5/1431 24969
+Executable SHA-256:
+2c2a1ed8cdbe53fddc023d55ff71bb978a9a07dce2cfe266c91b56a3bc4a771d  /tmp/tmp.lWs0qayMpJ/timing-demo
+
+=== Final system load ===
+1.97 1.65 1.36 2/1443 25023
+Completed UTC: 2026-12-29T16:03:10Z

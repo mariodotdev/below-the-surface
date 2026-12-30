@@ -1,0 +1,90 @@
+
+Dataset: /home/mariodc/Experiments/below-the-surface/run-20261229T170641Z-jtOuui/data/run-1.csv
+Samples: 1024
+Minimum: 1.012799 ms
+Mean: 1.141290 ms
+Median: 1.118853 ms
+P50: 1.118704 ms
+P90: 1.233824 ms
+P95: 1.345118 ms
+P99: 1.441458 ms
+Maximum: 3.685324 ms
+Range: 2.672525 ms
+P99-P50 spread: 0.322754 ms
+Median delay error: 0.118854 ms
+Target: 1.000 ms
+Deadline: 2.000 ms
+Deadline misses: 3/1024
+Deadline miss rate: 0.2930%
+
+Dataset: /home/mariodc/Experiments/below-the-surface/run-20261229T170641Z-jtOuui/data/run-2.csv
+Samples: 1024
+Minimum: 1.012809 ms
+Mean: 1.145537 ms
+Median: 1.109830 ms
+P50: 1.109501 ms
+P90: 1.209297 ms
+P95: 1.314932 ms
+P99: 1.966900 ms
+Maximum: 4.146778 ms
+Range: 3.133969 ms
+P99-P50 spread: 0.857399 ms
+Median delay error: 0.109829 ms
+Target: 1.000 ms
+Deadline: 2.000 ms
+Deadline misses: 10/1024
+Deadline miss rate: 0.9766%
+
+Dataset: /home/mariodc/Experiments/below-the-surface/run-20261229T170641Z-jtOuui/data/run-3.csv
+Samples: 1024
+Minimum: 1.009892 ms
+Mean: 1.113364 ms
+Median: 1.065148 ms
+P50: 1.065043 ms
+P90: 1.174042 ms
+P95: 1.304285 ms
+P99: 1.445064 ms
+Maximum: 3.821044 ms
+Range: 2.811152 ms
+P99-P50 spread: 0.380021 ms
+Median delay error: 0.065148 ms
+Target: 1.000 ms
+Deadline: 2.000 ms
+Deadline misses: 5/1024
+Deadline miss rate: 0.4883%
+
+Dataset: /home/mariodc/Experiments/below-the-surface/run-20261229T170641Z-jtOuui/data/run-4.csv
+Samples: 1024
+Minimum: 1.010818 ms
+Mean: 1.109746 ms
+Median: 1.095041 ms
+P50: 1.095031 ms
+P90: 1.149503 ms
+P95: 1.216904 ms
+P99: 1.408265 ms
+Maximum: 3.784759 ms
+Range: 2.773941 ms
+P99-P50 spread: 0.313234 ms
+Median delay error: 0.095040 ms
+Target: 1.000 ms
+Deadline: 2.000 ms
+Deadline misses: 5/1024
+Deadline miss rate: 0.4883%
+
+Dataset: /home/mariodc/Experiments/below-the-surface/run-20261229T170641Z-jtOuui/data/run-5.csv
+Samples: 1024
+Minimum: 1.032710 ms
+Mean: 1.155215 ms
+Median: 1.145059 ms
+P50: 1.145042 ms
+P90: 1.253773 ms
+P95: 1.384038 ms
+P99: 1.412881 ms
+Maximum: 3.091484 ms
+Range: 2.058774 ms
+P99-P50 spread: 0.267839 ms
+Median delay error: 0.145059 ms
+Target: 1.000 ms
+Deadline: 2.000 ms
+Deadline misses: 3/1024
+Deadline miss rate: 0.2930%

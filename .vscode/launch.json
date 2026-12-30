@@ -1,0 +1,34 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "BTS: Debug Memory Representation",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/presets/gcc-debug/bin/cpp_03_memory_representation",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "preLaunchTask": "BTS: Build GCC Debug"
+        },
+        {
+            "name": "BTS: Debug Pointers and References",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/presets/gcc-debug/bin/cpp_04_pointers_references",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "preLaunchTask": "BTS: Build GCC Debug"
+        }
+    ]
+}
