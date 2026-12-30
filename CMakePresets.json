@@ -1,0 +1,224 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "ninja-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/presets/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+                "BTS_BUILD_UNSAFE_EXAMPLES": false,
+                "BUILD_TESTING": true,
+                "BTS_SANITIZER": "none"
+            }
+        },
+        {
+            "name": "gcc-base",
+            "hidden": true,
+            "inherits": "ninja-base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "name": "gcc-debug",
+            "displayName": "GCC - Debug",
+            "description": "Development build with debug information",
+            "inherits": "gcc-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "gcc-release",
+            "displayName": "GCC - Release",
+            "description": "Optimized build with GCC",
+            "inherits": "gcc-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "unsafe-examples",
+            "displayName": "GCC - Unsafe Educational Examples",
+            "description": "Opt-in build for intentional undefined behavior",
+            "inherits": "gcc-debug",
+            "cacheVariables": {
+                "BTS_BUILD_UNSAFE_EXAMPLES": true,
+                "BUILD_TESTING": false
+            }
+        },
+        {
+            "name": "clang-base",
+            "hidden": true,
+            "inherits": "ninja-base",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "clang-debug",
+            "displayName": "Clang - Debug",
+            "description": "Debug build with Clang",
+            "inherits": "clang-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "clang-release",
+            "displayName": "Clang - Release",
+            "description": "Release build with Clang",
+            "inherits": "clang-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "asan-ubsan",
+            "displayName": "GCC - Address and Undefined Behavior Sanitizers",
+            "inherits": "gcc-debug",
+            "cacheVariables": {
+                "BTS_SANITIZER": "address-undefined"
+            }
+        },
+        {
+            "name": "tsan",
+            "displayName": "GCC - ThreadSanitizer",
+            "inherits": "gcc-debug",
+            "cacheVariables": {
+                "BTS_SANITIZER": "thread"
+            }
+        },
+        {
+            "name": "tsan-unsafe",
+            "displayName": "GCC - Intentional Data Race with TSan",
+            "inherits": "tsan",
+            "cacheVariables": {
+                "BTS_BUILD_UNSAFE_EXAMPLES": true,
+                "BUILD_TESTING": false
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "gcc-debug",
+            "configurePreset": "gcc-debug"
+        },
+        {
+            "name": "gcc-release",
+            "configurePreset": "gcc-release"
+        },
+        {
+            "name": "unsafe-examples",
+            "configurePreset": "unsafe-examples",
+            "targets": [
+                "cpp_11_data_race"
+            ]
+        },
+        {
+            "name": "clang-debug",
+            "configurePreset": "clang-debug"
+        },
+        {
+            "name": "clang-release",
+            "configurePreset": "clang-release"
+        },
+        {
+            "name": "asan-ubsan",
+            "configurePreset": "asan-ubsan"
+        },
+        {
+            "name": "tsan",
+            "configurePreset": "tsan"
+        },
+        {
+            "name": "tsan-unsafe",
+            "configurePreset": "tsan-unsafe",
+            "targets": [
+                "cpp_11_data_race"
+            ]
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "gcc-debug",
+            "configurePreset": "gcc-debug",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "gcc-release",
+            "configurePreset": "gcc-release",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "clang-debug",
+            "configurePreset": "clang-debug",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "clang-release",
+            "configurePreset": "clang-release",
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "asan-ubsan",
+            "configurePreset": "asan-ubsan",
+            "environment": {
+                "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1:exitcode=86",
+                "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1:exitcode=87",
+                "LSAN_OPTIONS": "exitcode=86"
+            },
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        },
+        {
+            "name": "tsan",
+            "configurePreset": "tsan",
+            "environment": {
+                "TSAN_OPTIONS": "halt_on_error=1:exitcode=66"
+            },
+            "filter": {
+                "include": {
+                    "name": "^cpp\\.(10|12|13|15)\\."
+                }
+            },
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error"
+            }
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+# Editor backup files
+*~
+*.swp
+*.swo
+
+# Shared VS Code workspace configuration
+!/.vscode/
+/.vscode/*
+
+!/.vscode/extensions.json
+!/.vscode/settings.json
+!/.vscode/c_cpp_properties.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build directories
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# CMake build artifacts
+/build/
+
+# Local CMake presets
+/CMakeUserPresets.json
+
+# Compiled object files
+*.o
+*.obj
+
+# Logs
+*.log
+
+# Local environment files
+.env
+.env.local

@@ -1,0 +1,19 @@
+test_deadline_boundary (test_analysis.DatasetTests.test_deadline_boundary) ... ok
+test_empty_dataset (test_analysis.DatasetTests.test_empty_dataset) ... ok
+test_even_sample_median (test_analysis.DatasetTests.test_even_sample_median) ... ok
+test_invalid_csv (test_analysis.DatasetTests.test_invalid_csv) ... ok
+test_invalid_duration (test_analysis.DatasetTests.test_invalid_duration) ... ok
+test_invalid_header (test_analysis.DatasetTests.test_invalid_header) ... ok
+test_invalid_row_width (test_analysis.DatasetTests.test_invalid_row_width) ... ok
+test_valid_dataset (test_analysis.DatasetTests.test_valid_dataset) ... ok
+test_empty_dataset (test_analysis.PercentileTests.test_empty_dataset) ... ok
+test_invalid_percentile (test_analysis.PercentileTests.test_invalid_percentile) ... ok
+test_outlier (test_analysis.PercentileTests.test_outlier) ... ok
+test_p50 (test_analysis.PercentileTests.test_p50) ... ok
+test_p99_small_dataset (test_analysis.PercentileTests.test_p99_small_dataset) ... ok
+test_unsorted_dataset (test_analysis.PercentileTests.test_unsorted_dataset) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+OK
